@@ -13,6 +13,9 @@ function fail(message: string): never {
 
 if (WORD.length === 0) fail("the word is empty");
 if (/\s/.test(WORD)) fail("the entry must be exactly one word with no whitespace");
+if (/[^A-Za-z]/.test(WORD)) {
+  fail("the entry must contain only letters (A-Z, a-z) — digits and punctuation weaken a one-word entry");
+}
 if (Buffer.byteLength(WORD, "utf8") > 140) {
   fail("the entry must be at most 140 UTF-8 characters");
 }
